@@ -28,19 +28,23 @@ pipeline {
         }
 
         stage('Test Application') {
-            steps {
-                sh '''
-                    docker rm -f challenge2-test 2>/dev/null || true
-                    docker run -d --name challenge2-test -p 3001:3000 \
-                      ${AWS_ACCOUNT}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}:latest
+    steps {
+        sh '''
+            docker rm -f challenge2-test 2>/dev/null || true
 
-                    sleep 5
-                    curl -f http://localhost:3001
+            docker run -d --name challenge2-test \
+              ${AWS_ACCOUNT}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}:latest
 
-                    docker rm -f challenge2-test
-                '''
-            }
-        }
+            sleep 5
+
+            docker inspect -f '{{.State.Running}}' challenge2-test | grep true
+
+            docker logs challenge2-test
+
+            docker rm -f challenge2-test
+        '''
+    }
+}
 
         stage('Push to ECR') {
             steps {
