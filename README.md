@@ -1,96 +1,77 @@
-\# DevOps Tech Challenge 2
+# DevOps Tech Challenge 2
 
+## Project Overview
 
+For Tech Challenge 2, I built and deployed a containerized Node.js application using AWS, Terraform, Docker, Kubernetes, Helm, Amazon ECR, Amazon EKS, and Jenkins.
 
-\## Project Overview
+The project focused on creating AWS infrastructure with Terraform, containerizing the application with Docker, deploying the application to Kubernetes, configuring automatic scaling, and creating a Jenkins CI/CD pipeline to automate the deployment process.
 
+---
 
+## Architecture
 
-This project demonstrates the deployment and automation of a Node.js application using AWS, Docker, Kubernetes, Terraform, Helm, and Jenkins.
+The deployment workflow was:
 
+GitHub  
+↓  
+Jenkins  
+↓  
+Docker Build  
+↓  
+Application Test  
+↓  
+Amazon ECR  
+↓  
+Amazon EKS  
+↓  
+Helm  
+↓  
+Application Load Balancer  
+↓  
+Node.js Application
 
+---
 
-The application is containerized with Docker and deployed to an Amazon EKS cluster. An Application Load Balancer exposes the application to the internet, while Kubernetes Horizontal Pod Autoscaling (HPA) is configured to scale the application based on CPU and memory utilization.
+## Technologies Used
 
+- AWS
+- Terraform
+- Docker
+- Amazon ECR
+- Amazon EKS
+- Kubernetes
+- Helm
+- Jenkins
+- GitHub
+- Node.js
+- AWS CLI
+- kubectl
 
+---
 
-A Jenkins CI/CD pipeline automates the process of building the Docker image, testing the application, pushing the image to Amazon ECR, and deploying the application to Amazon EKS.
-
-
-
-\---
-
-
-
-\## Technologies Used
-
-
-
-\- AWS
-
-\- Terraform
-
-\- Amazon EKS
-
-\- Amazon EC2
-
-\- Amazon ECR
-
-\- Application Load Balancer (ALB)
-
-\- Kubernetes
-
-\- Helm
-
-\- Docker
-
-\- Jenkins
-
-\- GitHub
-
-\- Node.js
-
-\- Express
-
-\- Metrics Server
-
-\- Horizontal Pod Autoscaler (HPA)
-
-
-
-\---
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 devops-challenge2/
-
+│
 ├── app/
-
 │   ├── Dockerfile
-
-│   ├── index.js
-
 │   ├── package.json
-
-│   └── package-lock.json
-
-├── helm/
-
-│   └── challenge2/
-
-├── k8s/
-
+│   └── index.js
+│
 ├── terraform/
-
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   └── ...
+│
+├── helm/
+│   └── challenge2/
+│       ├── Chart.yaml
+│       ├── values.yaml
+│       └── templates/
+│
 ├── Jenkinsfile
-
 ├── README.md
-
 └── .gitignore
 
